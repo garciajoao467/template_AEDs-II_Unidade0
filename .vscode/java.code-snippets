@@ -1,0 +1,225 @@
+{
+  "1. [ABB] Busca guiada por Chave K (O(log n) - vai só p/ 1 lado)": {
+    "scope": "java",
+    "prefix": "cola_abb_chave",
+    "description": "Molde A: Buscar 1 chave K na ABB usando comparador.compare (nível, irmão, pesquisar...)",
+    "body": [
+      "public ${1:int} ${2:meuMetodo}(K chave) {",
+      "    if (vazia()) {",
+      "        throw new IllegalStateException(\"Árvore vazia!\");",
+      "    }",
+      "    return ${2:meuMetodo}Rec(this.raiz, chave);",
+      "}",
+      "",
+      "private ${1:int} ${2:meuMetodo}Rec(No<K, V> no, K chave) {",
+      "    if (no == null) {",
+      "        throw new IllegalArgumentException(\"Chave não encontrada!\");",
+      "    }",
+      "    int cmp = comparador.compare(chave, no.getChave());",
+      "    if (cmp == 0) {",
+      "        return ${3:0}; // Achou a chave!",
+      "    } else if (cmp < 0) {",
+      "        return ${4:1 + }${2:meuMetodo}Rec(no.getEsquerda(), chave);",
+      "    } else {",
+      "        return ${4:1 + }${2:meuMetodo}Rec(no.getDireita(), chave);",
+      "    }",
+      "}"
+    ]
+  },
+
+  "2. [ABB] Vasculhar TODOS os nós olhando Item V (Predicate / Contagem)": {
+    "scope": "java",
+    "prefix": "cola_abb_tudo",
+    "description": "Molde B: Percorrer esquerda E direita testando Predicate<V> ou contando itens",
+    "body": [
+      "public int ${1:contarSe}(Predicate<V> condicao) {",
+      "    if (vazia()) {",
+      "        return 0;",
+      "    }",
+      "    return ${1:contarSe}Rec(this.raiz, condicao);",
+      "}",
+      "",
+      "private int ${1:contarSe}Rec(No<K, V> no, Predicate<V> condicao) {",
+      "    if (no == null) {",
+      "        return 0;",
+      "    }",
+      "    int atual = condicao.test(no.getItem()) ? 1 : 0;",
+      "    return atual",
+      "         + ${1:contarSe}Rec(no.getEsquerda(), condicao)",
+      "         + ${1:contarSe}Rec(no.getDireita(), condicao);",
+      "}"
+    ]
+  },
+
+  "3. [ABB] Verificar se TODOS satisfazem condição (booleano com &&)": {
+    "scope": "java",
+    "prefix": "cola_abb_todos_bool",
+    "description": "Retorna true se todos os nós respeitam uma regra (Predicate, Function, Estrita...)",
+    "body": [
+      "public boolean ${1:todosAtendem}(Predicate<V> condicao) {",
+      "    return ${1:todosAtendem}Rec(this.raiz, condicao);",
+      "}",
+      "",
+      "private boolean ${1:todosAtendem}Rec(No<K, V> no, Predicate<V> condicao) {",
+      "    if (no == null) {",
+      "        return true;",
+      "    }",
+      "    if (!condicao.test(no.getItem())) {",
+      "        return false;",
+      "    }",
+      "    return ${1:todosAtendem}Rec(no.getEsquerda(), condicao)",
+      "        && ${1:todosAtendem}Rec(no.getDireita(), condicao);",
+      "}"
+    ]
+  },
+
+  "4. [ABB] Comparar DUAS árvores ao mesmo tempo (Equivalência / Espelho)": {
+    "scope": "java",
+    "prefix": "cola_abb_duas",
+    "description": "Molde C: Comparar no1 e no2 (para espelho, troque esq com dir!)",
+    "body": [
+      "public boolean ${1:verificarIgualdade}(ABB<K, V> outra) {",
+      "    if (outra == null) return false;",
+      "    return ${1:verificarIgualdade}Rec(this.raiz, outra.raiz);",
+      "}",
+      "",
+      "private boolean ${1:verificarIgualdade}Rec(No<K, V> no1, No<K, V> no2) {",
+      "    if (no1 == null && no2 == null) return true;",
+      "    if (no1 == null || no2 == null) return false;",
+      "",
+      "    return no1.getItem().equals(no2.getItem())",
+      "        && ${1:verificarIgualdade}Rec(no1.getEsquerda(), no2.getEsquerda())",
+      "        && ${1:verificarIgualdade}Rec(no1.getDireita(), no2.getDireita());",
+      "}"
+    ]
+  },
+
+  "5. [ABB] Criar NOVA ABB filtrada (Pré-Ordem p/ manter estrutura)": {
+    "scope": "java",
+    "prefix": "cola_abb_nova",
+    "description": "Cria e retorna uma nova ABB<K, V> inserindo em pré-ordem quem atende condição",
+    "body": [
+      "public ABB<K, V> ${1:filtrar}(Predicate<V> condicao) {",
+      "    ABB<K, V> nova = new ABB<>(this.comparador);",
+      "    ${1:filtrar}Rec(this.raiz, condicao, nova);",
+      "    if (nova.vazia()) {",
+      "        throw new IllegalStateException(\"Nenhum elemento atendeu à condição!\");",
+      "    }",
+      "    return nova;",
+      "}",
+      "",
+      "private void ${1:filtrar}Rec(No<K, V> no, Predicate<V> condicao, ABB<K, V> destino) {",
+      "    if (no != null) {",
+      "        if (condicao.test(no.getItem())) {",
+      "            destino.inserir(no.getChave(), no.getItem());",
+      "        }",
+      "        ${1:filtrar}Rec(no.getEsquerda(), condicao, destino);",
+      "        ${1:filtrar}Rec(no.getDireita(), condicao, destino);",
+      "    }",
+      "}"
+    ]
+  },
+
+  "6. [JAVA] Criar Array Genérico V[] sem erro de compilação": {
+    "scope": "java",
+    "prefix": "cola_vetor_generico",
+    "description": "Cria vetor genérico (V[]) new Object[tam] que o Java não deixa fazer com new V[]",
+    "body": [
+      "@SuppressWarnings(\"unchecked\")",
+      "${1:V}[] ${2:resposta} = (${1:V}[]) new Object[${3:2}];"
+    ]
+  },
+
+  "7. [JAVA] Classe Comparator<T> completa": {
+    "scope": "java",
+    "prefix": "cola_comparator",
+    "description": "Cria classe Comparador implementando Comparator<T> (String, Double, Int, Data)",
+    "body": [
+      "import java.util.Comparator;",
+      "",
+      "public class ${1:ComparadorPorCampo} implements Comparator<${2:MinhaClasse}> {",
+      "    @Override",
+      "    public int compare(${2:MinhaClasse} a, ${2:MinhaClasse} b) {",
+      "        // String: a.getNome().compareToIgnoreCase(b.getNome())",
+      "        // Double: Double.compare(a.getPreco(), b.getPreco())",
+      "        // Int:    Integer.compare(a.getCodigo(), b.getCodigo())",
+      "        return ${3:Double.compare(a.getValor(), b.getValor())};",
+      "    }",
+      "}"
+    ]
+  },
+
+  "8. [HASH] Varredura de TabelaHash Aberta (Entrada[] com isValid)": {
+    "scope": "java",
+    "prefix": "cola_hash_aberta",
+    "description": "Percorre Entrada<K, V>[] ignorando nulls e removidos (!isValid)",
+    "body": [
+      "for (int i = 0; i < tabela.length; i++) {",
+      "    if (tabela[i] != null && tabela[i].isValid()) {",
+      "        K chave = tabela[i].getChave();",
+      "        V item = tabela[i].getItem();",
+      "        ${1:// faça sua lógica aqui (ex: if (funcaoHash(chave, 0) != i) colisoes++;)}",
+      "    }",
+      "}"
+    ]
+  },
+
+  "9. [HASH] Varredura de TabelaHash Encadeada em Vetor de ABBs": {
+    "scope": "java",
+    "prefix": "cola_hash_abb",
+    "description": "Percorre ABB<K, V>[] tabela verificando posições não vazias",
+    "body": [
+      "for (int i = 0; i < tabela.length; i++) {",
+      "    if (tabela[i] != null && !tabela[i].vazia()) {",
+      "        ${1:// ex: colisoes += (tabela[i].getTamanho() - 1);}",
+      "    }",
+      "}"
+    ]
+  },
+
+  "10. [LISTA] Percorrer Lista<E> sem destruir (desenfileira pos 0 e devolve no fim)": {
+    "scope": "java",
+    "prefix": "cola_lista_loop",
+    "description": "Percorre Lista<E> quando só existem remover(pos) e inserir(item, pos) públicos",
+    "body": [
+      "int n = ${1:lista}.getTamanho();",
+      "for (int i = 0; i < n; i++) {",
+      "    ${2:E} atual = ${1:lista}.remover(0);",
+      "    ${3:// compare ou processe 'atual' aqui}",
+      "    ${1:lista}.inserir(atual, ${1:lista}.getTamanho()); // devolve para o fim!",
+      "}"
+    ]
+  },
+
+  "11. [JAVA] Imports das Interfaces Funcionais + Exceções": {
+    "scope": "java",
+    "prefix": "cola_imports",
+    "description": "Importa Predicate, Function, Consumer, Supplier, BiPredicate, Comparator e NoSuchElementException",
+    "body": [
+      "import java.util.Comparator;",
+      "import java.util.NoSuchElementException;",
+      "import java.util.function.*;"
+    ]
+  },
+
+  "12. [ARQUIVO] Ler arquivo .txt separado por ponto-e-vírgula": {
+    "scope": "java",
+    "prefix": "cola_ler_txt",
+    "description": "Lê arquivo .txt linha a linha fazendo split(\";\") e inserindo na estrutura",
+    "body": [
+      "try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader(${1:\"dados.txt\"}))) {",
+      "    String linha;",
+      "    while ((linha = br.readLine()) != null) {",
+      "        if (linha.isBlank()) continue;",
+      "        String[] campos = linha.split(\";\");",
+      "        int codigo = Integer.parseInt(campos[0].trim());",
+      "        String nome = campos[1].trim();",
+      "        double valor = Double.parseDouble(campos[2].trim());",
+      "        ${2:// instancie seu objeto e chame estrutura.inserir(codigo, obj);}",
+      "    }",
+      "} catch (java.io.IOException e) {",
+      "    System.out.println(\"Erro ao ler arquivo: \" + e.getMessage());",
+      "}"
+    ]
+  }
+}

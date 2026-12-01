@@ -199,8 +199,14 @@ public class LerDados {
 | Ação | Em Python | Em Java |
 | :--- | :--- | :--- |
 | Imprimir na tela | `print("X")` | `System.out.println("X");` |
-| Ler Teclado | `input()` | `scanner.nextLine()` / `scanner.nextInt()` |
-| Tamanho de Vetor/String | `len(lista)` | `array.length` ou `texto.length()` |
+| Ler Teclado | `input()` | `scanner.nextLine()` / `Integer.parseInt(scanner.nextLine())` |
+| Tamanho de Vetor/String | `len(lista)` | `array.length` (sem `()`) ou `texto.length()` (com `()`) |
 | Herança | `class Gato(Animal):` | `public class Gato extends Animal {` |
-| Comentário de 1 Linha | `# comentário` | `// comentário` |
-| Função/Método s/ retorno | `def metodo(self):` | `public void metodo() {` |
+| Interface | *(Duck typing / Protocol)* | `public class ABB<K, V> implements IMapeamento<K, V> {` |
+| Igualdade de Objetos/Strings | `a == b` | `a.equals(b)` (**NUNCA** use `==` em objetos!) |
+| Comparar Genéricos `<K, V>` | `a < b` / `a > b` | `comparador.compare(a, b) < 0` / `> 0` |
+| Lambda de filtro (`Predicate`) | `lambda x: x.preco > 10` | `x -> x.getPreco() > 10` (chama com `cond.test(x)`) |
+| Lambda extrator (`Function`) | `lambda x: x.preco` | `x -> x.getPreco()` (chama com `ext.apply(x)`) |
+| Nulo | `None` | `null` |
+
+> 📌 **Para Genéricos `<K, V>`, Interfaces Funcionais, ABB, AVL e Tabela Hash, abra o arquivo [`COLA_RAPIDA_PROVA3.md`](./COLA_RAPIDA_PROVA3.md)!**

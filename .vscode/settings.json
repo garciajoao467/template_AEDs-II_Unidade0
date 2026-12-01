@@ -1,0 +1,8 @@
+{
+  "editor.snippetSuggestions": "top",
+  "editor.suggestSelection": "first",
+  "java.completion.importOrder": ["java", "javax", ""],
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  }
+}

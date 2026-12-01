@@ -1,0 +1,7 @@
+50; Show Rock in Rio; 350.00; 2; 15/09/2026
+25; Teatro Municipal; 80.00; 4; 10/08/2026
+75; Festival Jazz; 150.00; 3; 22/10/2026
+10; Cinema IMAX; 45.00; 1; 05/07/2026
+35; Stand-up Comedy; 90.00; 5; 12/08/2026
+60; Orquestra Sinfônica; 120.00; 2; 01/11/2026
+90; Final Campeonato; 250.00; 6; 05/12/2026
